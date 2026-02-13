@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">Your Cart</h2>
+
+{% if cart_items %}
+
+<div class="table-responsive">
+<table class="table table-bordered align-middle">
+    <thead class="table-success">
+        <tr>
+            <th>Product</th>
+            <th width="150">Quantity</th>
+            <th>Price</th>
+            <th width="100">Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in cart_items %}
+        <tr>
+            <td>
+                <strong>{{ item.product.name }}</strong>
+            </td>
+
+            <td>
+                <div class="d-flex align-items-center">
+                    <a href="{% url 'decrease_qty' item.id %}" 
+                       class="btn btn-sm btn-outline-secondary">-</a>
+
+                    <span class="mx-2">{{ item.quantity }}</span>
+
+                    <a href="{% url 'increase_qty' item.id %}" 
+                       class="btn btn-sm btn-outline-secondary">+</a>
+                </div>
+            </td>
+
+            <td>
+                ₹ {{ item.total_price }}
+            </td>
+
+            <td>
+                <a href="{% url 'remove_item' item.id %}" 
+                   class="btn btn-sm btn-danger">
+                   Remove
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+
+<div class="text-end">
+    <h4>Total: <span class="text-success">₹ {{ total }}</span></h4>
+    <a href="/orders/checkout/" class="btn btn-success mt-2">
+        Proceed to Checkout
+    </a>
+</div>
+
+{% else %}
+
+<div class="alert alert-info">
+    Your cart is empty.
+</div>
+
+{% endif %}
+
+{% endblock %}
+

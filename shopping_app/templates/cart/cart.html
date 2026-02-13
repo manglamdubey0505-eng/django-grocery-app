@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Your Cart</title>
+</head>
+<body>
+
+<h2>Your Cart</h2>
+
+{% for item in cart_items %}
+    <div style="border:1px solid #ccc; padding:10px; margin:10px;">
+        <p><strong>{{ item.product.name }}</strong></p>
+
+        <p>
+            Quantity:
+            <a href="{% url 'decrease_qty' item.id %}">➖</a>
+            {{ item.quantity }}
+            <a href="{% url 'increase_qty' item.id %}">➕</a>
+        </p>
+
+        <p>Total: ₹{{ item.total_price }}</p>
+
+        <a href="{% url 'remove_item' item.id %}" style="color:red;">
+            Remove
+        </a>
+    </div>
+
+{% empty %}
+    <p>Your cart is empty.</p>
+{% endfor %}
+
+<hr>
+
+<h3>Total Payable: ₹{{ total }}</h3>
+
+<a href="/orders/checkout/">Proceed to Checkout</a>
+
+</body>
+</html>
+
+

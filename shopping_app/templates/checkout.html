@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Checkout</title>
+</head>
+<body>
+
+<h2>Checkout Page</h2>
+
+<hr>
+
+<h3>🛒 Cart Summary</h3>
+
+{% for item in cart_items %}
+<div style="border:1px solid #ccc; padding:10px; margin:10px;">
+    <p><strong>{{ item.product.name }}</strong></p>
+    <p>Quantity: {{ item.quantity }}</p>
+    <p>Price: ₹{{ item.total_price }}</p>
+</div>
+{% endfor %}
+
+<hr>
+
+<h3>Total Payable: ₹{{ total }}</h3>
+
+<hr>
+
+<h3>📍 Delivery Address</h3>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <textarea name="address" rows="4" cols="50" required></textarea>
+    <br><br>
+
+    <button type="submit">Place Order</button>
+</form>
+
+
+</body>
+</html>
